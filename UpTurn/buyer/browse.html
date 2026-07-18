@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UpTurn - Buyer - Browse Listings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="../index.html" class="flex-shrink-0 flex items-center gap-2">
+                        <span class="text-2xl font-bold text-green-600">UpTurn</span>
+                    </a>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="../index.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Home</a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Categories</a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Featured Buyers</a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">How It Works</a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">About</a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <a href="../login.html" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium border border-gray-300 mr-2">Login</a>
+                    <a href="../register.html" class="bg-green-600 text-white hover:bg-green-700 px-4 py-2 rounded-md text-sm font-medium">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+<main class='flex-grow'>
+
+    <div class="flex flex-col md:flex-row max-w-7xl mx-auto w-full px-4 py-8 gap-8">
+        <!-- Sidebar -->
+        <aside class="w-full md:w-64 flex-shrink-0">
+            <div class="bg-white p-4 border rounded-lg shadow-sm">
+                <h3 class="text-lg font-bold mb-4 px-4 text-green-700">Buyer Menu</h3>
+                <nav class="space-y-1">
+
+        <a href="dashboard.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Dashboard</a>
+        <a href="browse.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Browse Listings</a>
+        <a href="buyer-showcase.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Buyer Showcase</a>
+        <a href="checkout.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Checkout</a>
+        <a href="orders.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Orders</a>
+        <a href="messages.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Messages</a>
+        <a href="track-pickup.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Track Pickup</a>
+        <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-md">Profile</a>
+
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-grow">
+            <h1 class="text-2xl font-bold mb-6">Browse Listings</h1>
+
+<div class="flex flex-col lg:flex-row gap-6">
+    <!-- Filters -->
+    <div class="w-full lg:w-64 bg-white p-4 border rounded-lg shadow-sm h-fit">
+        <h3 class="font-bold text-lg mb-4">Filters</h3>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm text-gray-600 mb-1">Category</label>
+                <select class="w-full border rounded p-2 text-sm"><option>All Categories</option><option>Metal</option></select>
+            </div>
+            <div>
+                <label class="block text-sm text-gray-600 mb-1">Price Max</label>
+                <input type="range" class="w-full">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-600 mb-1">Distance</label>
+                <select class="w-full border rounded p-2 text-sm"><option>Within 10 km</option><option>Within 50 km</option></select>
+            </div>
+            <div>
+                <label class="block text-sm text-gray-600 mb-1">Unit</label>
+                <select class="w-full border rounded p-2 text-sm"><option>Any</option><option>kg</option></select>
+            </div>
+            <button class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700">Apply Filters</button>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div class="flex-grow">
+        <div class="flex justify-between items-center mb-4">
+            <span class="text-gray-600">Showing 24 results</span>
+            <div class="flex items-center gap-2">
+                <input type="text" placeholder="Search..." class="border rounded p-2 text-sm">
+                <button class="bg-gray-100 px-4 py-2 rounded text-sm hover:bg-gray-200">Search</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- Card -->
+            <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                <div class="h-40 bg-gray-200"></div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg">Copper Wire</h3>
+                    <p class="text-sm text-gray-500 mb-2">25 kg</p>
+                    <p class="font-bold text-green-600 mb-4">₱50/kg</p>
+                    <div class="flex gap-2">
+                        <a href="checkout.html" class="flex-1 bg-green-600 text-white text-center py-2 rounded hover:bg-green-700">Buy Now</a>
+                        <a href="listing-details.html" class="flex-1 bg-gray-100 text-gray-700 text-center py-2 rounded hover:bg-gray-200">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Duplicate Card for layout -->
+            <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                <div class="h-40 bg-gray-200"></div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg">Aluminum Scraps</h3>
+                    <p class="text-sm text-gray-500 mb-2">10 kg</p>
+                    <p class="font-bold text-green-600 mb-4">₱40/kg</p>
+                    <div class="flex gap-2">
+                        <a href="checkout.html" class="flex-1 bg-green-600 text-white text-center py-2 rounded hover:bg-green-700">Buy Now</a>
+                        <a href="listing-details.html" class="flex-1 bg-gray-100 text-gray-700 text-center py-2 rounded hover:bg-gray-200">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+</main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-auto">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <span class="text-2xl font-bold text-green-400">UpTurn</span>
+                    <p class="mt-2 text-sm text-gray-300">Connecting scrap sellers with reliable buyers.</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider uppercase">Navigation</h3>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="../index.html" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Categories</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider uppercase">Legal</h3>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider uppercase">Contact</h3>
+                    <ul class="mt-4 space-y-2 text-sm">
+                        <li class="text-gray-300">support@upturn.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 flex justify-center text-sm text-gray-400">
+                &copy; 2024 UpTurn. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
