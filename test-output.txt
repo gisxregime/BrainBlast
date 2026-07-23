@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 test.spec.js:11:5 › UpTurn SPA Navigation › Initial view is Visitor/Landing and shows correct Navbar (749ms)
+  ✓  2 test.spec.js:23:5 › UpTurn SPA Navigation › Can navigate to Login view (684ms)
+  ✓  3 test.spec.js:30:5 › UpTurn SPA Navigation › Logging in shows Role Selection view (870ms)
+  ✓  4 test.spec.js:42:5 › UpTurn SPA Navigation › Selecting Seller role updates Navbar and View (897ms)
+
+  4 passed (4.3s)
