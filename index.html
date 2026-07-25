@@ -3,59 +3,405 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Game by dian</title>
-    <link rel = "stylesheet" href = "style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>UpTurn - Scrap Marketplace</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class = "container">
-        <div class = "screen active" id = "start-screen">
-            <h1> Quiz Game</h1>
-            <p>Test your knowledge with these networking questions</p>
-            <button id="start-btn" class = "start-button">
-                  <i class="fa-solid fa-circle-play fa-5x"></i></i>
-            </button>
+<body class="bg-gray-100 text-gray-800">
 
-        </div>
-    
+    <!-- Navbars -->
+    <!-- Visitor Navbar -->
+    <nav id="nav-visitor" class="bg-green-600 text-white p-4 shadow-md flex justify-between items-center">
+        <div class="text-xl font-bold">UpTurn</div>
+        <ul class="flex space-x-4">
+            <li><button id="nav-home" class="hover:underline">Home</button></li>
+            <li><button id="nav-categories" class="hover:underline">Categories</button></li>
+            <li><button id="nav-featured-buyers" class="hover:underline">Featured Buyers</button></li>
+            <li><button id="nav-about" class="hover:underline">About</button></li>
+            <li><button id="nav-login" class="hover:underline">Login</button></li>
+        </ul>
+    </nav>
 
-    <div class = "screen" id = "quiz-screen">
-        <div class = "quiz-header">
-            <h2 id = "question-text">Question dinhi</h2>
-            <div class = "quiz-info">
-                <p>
-                    Question <span id = "current-question">1</span> of <span id = "total-questions">50</span>
-                </p>
-                <p>
-                    Score : <span id = "score">0</span>
-                </p>
+    <!-- Seller Navbar -->
+    <nav id="nav-seller" class="hidden bg-blue-600 text-white p-4 shadow-md flex justify-between items-center">
+        <div class="text-xl font-bold">UpTurn (Seller)</div>
+        <ul class="flex space-x-4">
+            <li><button id="nav-seller-dashboard" class="hover:underline">Dashboard</button></li>
+            <li><button id="nav-seller-create" class="hover:underline">Create Listing</button></li>
+            <li><button id="nav-seller-listings" class="hover:underline">My Listings</button></li>
+            <li><button id="nav-seller-messages" class="hover:underline">Messages</button></li>
+            <li><button id="nav-seller-orders" class="hover:underline">Orders</button></li>
+            <li><button id="nav-seller-profile" class="hover:underline">Profile</button></li>
+            <li><button id="nav-seller-logout" class="hover:underline">Logout</button></li>
+        </ul>
+    </nav>
+
+    <!-- Buyer Navbar -->
+    <nav id="nav-buyer" class="hidden bg-purple-600 text-white p-4 shadow-md flex justify-between items-center">
+        <div class="text-xl font-bold">UpTurn (Buyer)</div>
+        <ul class="flex space-x-4">
+            <li><button id="nav-buyer-dashboard" class="hover:underline">Dashboard</button></li>
+            <li><button id="nav-buyer-browse" class="hover:underline">Browse</button></li>
+            <li><button id="nav-buyer-showcase" class="hover:underline">Buyer Showcase</button></li>
+            <li><button id="nav-buyer-orders" class="hover:underline">Orders</button></li>
+            <li><button id="nav-buyer-messages" class="hover:underline">Messages</button></li>
+            <li><button id="nav-buyer-profile" class="hover:underline">Profile</button></li>
+            <li><button id="nav-buyer-logout" class="hover:underline">Logout</button></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="app-content" class="p-4 md:p-8">
+
+        <!-- ================= VISITOR SECTIONS ================= -->
+
+        <!-- Landing Page Home -->
+        <section id="section-home" class="space-y-8">
+            <!-- Hero Banner -->
+            <div class="bg-white p-8 rounded shadow text-center">
+                <h1 class="text-4xl font-bold mb-4">Welcome to UpTurn</h1>
+                <p class="text-lg">The premier scrap marketplace.</p>
             </div>
-        </div>
-        <div id = "answers-container" class = "answers-container">
-            <!--button here for js -->
-        </div>
 
-        <div class = "progress-bar">
-            <div id = "progress" class = "progress"></div>
-        </div>
-    </div>
+            <!-- Search Scrap -->
+            <div class="bg-white p-6 rounded shadow flex gap-4">
+                <input type="text" placeholder="Search for scrap..." class="border p-2 rounded flex-grow">
+                <button class="bg-green-600 text-white px-4 py-2 rounded">Search</button>
+            </div>
 
-    <div id = "result-screen" class = "screen">
-        <h1>Quiz Results</h1>
-        <div class = "result-info">
-            <p>You scored <span id = "final-score">0</span> out of <span id = "max-score">50</span></p>
+            <!-- Categories -->
+            <div id="section-visitor-categories" class="bg-white p-6 rounded shadow">
+                <h2 class="text-2xl font-bold mb-4">Categories</h2>
+                <div class="flex gap-4 flex-wrap">
+                    <span class="px-3 py-1 bg-gray-200 rounded">Metal</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Plastic</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Paper</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Glass</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Rubber</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Electronics</span>
+                </div>
+            </div>
 
-            <div id = "result-message">Good job!</div>
-        </div>
-        <button id = "restart-btn">Restart Quiz</button>
-    </div>
-   </div>
+            <!-- Featured Buyers -->
+            <div id="section-visitor-featured" class="bg-white p-6 rounded shadow">
+                <h2 class="text-2xl font-bold mb-4">Featured Buyers</h2>
+                <p>Top junk shops and recycling centers.</p>
+            </div>
+
+            <!-- Latest Listings -->
+            <div class="bg-white p-6 rounded shadow">
+                <h2 class="text-2xl font-bold mb-4">Latest Listings</h2>
+                <ul class="list-disc ml-5">
+                    <li>Copper Wire</li>
+                    <li>Plastic Bottles</li>
+                    <li>Cardboard</li>
+                </ul>
+            </div>
+
+            <!-- How UpTurn Works -->
+            <div id="section-how-it-works" class="bg-white p-6 rounded shadow">
+                <h2 class="text-2xl font-bold mb-4">How UpTurn Works</h2>
+                <p>1. Register 2. List your scrap or browse listings 3. Complete transaction.</p>
+            </div>
+
+            <!-- Environmental Impact -->
+            <div class="bg-white p-6 rounded shadow">
+                <h2 class="text-2xl font-bold mb-4">Environmental Impact</h2>
+                <p>Reducing waste, one transaction at a time.</p>
+            </div>
+        </section>
+
+        <!-- Login / Register Section -->
+        <section id="section-login" class="hidden max-w-md mx-auto bg-white p-8 rounded shadow mt-10">
+            <h2 class="text-2xl font-bold mb-6 text-center">Login</h2>
+            <form id="form-login" class="space-y-4">
+                <div>
+                    <label class="block mb-1">Email</label>
+                    <input type="email" class="w-full border p-2 rounded" placeholder="Enter email">
+                </div>
+                <div>
+                    <label class="block mb-1">Password</label>
+                    <input type="password" class="w-full border p-2 rounded" placeholder="Enter password">
+                </div>
+                <button type="submit" class="w-full bg-green-600 text-white py-2 rounded font-bold">Login</button>
+            </form>
+            <div class="mt-4 text-center">
+                <p>Don't have an account? <a href="#" class="text-blue-600">Register</a></p>
+            </div>
+        </section>
+
+        <!-- Role Selection Section (After Login) -->
+        <section id="section-role-select" class="hidden max-w-md mx-auto bg-white p-8 rounded shadow mt-10 text-center">
+            <h2 class="text-2xl font-bold mb-6">Choose Your Role</h2>
+            <div class="flex justify-center gap-4">
+                <button id="btn-role-seller" class="bg-blue-600 text-white px-6 py-3 rounded text-lg">Seller</button>
+                <button id="btn-role-buyer" class="bg-purple-600 text-white px-6 py-3 rounded text-lg">Buyer</button>
+            </div>
+        </section>
+
+        <!-- ================= SELLER SECTIONS ================= -->
+        <!-- Seller Dashboard -->
+        <section id="section-seller-dashboard" class="hidden space-y-6">
+            <h2 class="text-3xl font-bold">Seller Dashboard</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded shadow text-center">
+                    <h3 class="font-bold">Total Listings</h3>
+                    <p class="text-2xl">5</p>
+                </div>
+                <div class="bg-white p-4 rounded shadow text-center">
+                    <h3 class="font-bold">Pending Orders</h3>
+                    <p class="text-2xl">2</p>
+                </div>
+                <div class="bg-white p-4 rounded shadow text-center">
+                    <h3 class="font-bold">Completed Sales</h3>
+                    <p class="text-2xl">10</p>
+                </div>
+                <div class="bg-white p-4 rounded shadow text-center">
+                    <h3 class="font-bold">Estimated Earnings</h3>
+                    <p class="text-2xl">₱2500</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="text-xl font-bold mb-4">Quick Actions</h3>
+                <div class="flex gap-4">
+                    <button id="quick-create-listing" class="bg-blue-600 text-white px-4 py-2 rounded">+ Create Listing</button>
+                    <button id="quick-view-listings" class="bg-gray-200 px-4 py-2 rounded">View Listings</button>
+                    <button id="quick-track-buyer" class="bg-gray-200 px-4 py-2 rounded">Track Buyer</button>
+                    <button id="quick-messages" class="bg-gray-200 px-4 py-2 rounded">Messages</button>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="text-xl font-bold mb-4">Recent Listings</h3>
+                <ul class="list-disc ml-5">
+                    <li>Copper Wire</li>
+                    <li>Plastic Bottles</li>
+                    <li>Cardboard</li>
+                    <li>Aluminum Can</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Create Listing -->
+        <section id="section-seller-create" class="hidden bg-white p-6 rounded shadow max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6">Create Listing</h2>
+            <form class="space-y-4">
+                <div><label class="block">Upload Image</label><input type="file" class="border p-2 w-full"></div>
+                <div><label class="block">Item Name</label><input type="text" class="border p-2 w-full"></div>
+                <div><label class="block">Category</label><input type="text" class="border p-2 w-full"></div>
+                <div class="flex gap-4">
+                    <div class="w-1/2"><label class="block">Quantity</label><input type="number" class="border p-2 w-full"></div>
+                    <div class="w-1/2"><label class="block">Unit</label><input type="text" class="border p-2 w-full"></div>
+                </div>
+                <div><label class="block">Price per Unit (₱)</label><input type="number" class="border p-2 w-full"></div>
+                <div><label class="block">Description</label><textarea class="border p-2 w-full"></textarea></div>
+                <div><label class="block">Location</label><input type="text" class="border p-2 w-full"></div>
+                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Publish</button>
+            </form>
+        </section>
+
+        <!-- My Listings -->
+        <section id="section-seller-listings" class="hidden space-y-6">
+            <h2 class="text-2xl font-bold">My Listings</h2>
+            <div class="bg-white p-4 rounded shadow flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-gray-300 flex items-center justify-center">Image</div>
+                    <div>
+                        <h4 class="font-bold">Copper Wire</h4>
+                        <p>25 kg - ₱50/kg</p>
+                        <p class="text-green-600 text-sm">Available</p>
+                    </div>
+                </div>
+                <div class="space-x-2">
+                    <button class="bg-yellow-500 text-white px-3 py-1 rounded">Edit</button>
+                    <button class="bg-red-500 text-white px-3 py-1 rounded">Delete</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders (Seller) -->
+        <section id="section-seller-orders" class="hidden bg-white p-6 rounded shadow">
+            <h2 class="text-2xl font-bold mb-4">Orders</h2>
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b">
+                        <th class="py-2">Buyer</th>
+                        <th class="py-2">Item</th>
+                        <th class="py-2">Quantity</th>
+                        <th class="py-2">Status</th>
+                        <th class="py-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="py-2">John Doe</td>
+                        <td class="py-2">Copper Wire</td>
+                        <td class="py-2">25 kg</td>
+                        <td class="py-2">Pending</td>
+                        <td class="py-2 space-x-2">
+                            <button class="text-blue-600 underline">Track</button>
+                            <button class="text-blue-600 underline">Chat</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Track Pickup -->
+        <section id="section-seller-track" class="hidden bg-white p-6 rounded shadow">
+            <h2 class="text-2xl font-bold mb-4">Track Pickup</h2>
+            <div class="h-48 bg-gray-300 flex items-center justify-center mb-4">Google Map (Static)</div>
+            <div class="space-y-2">
+                <p><strong>Buyer's Location:</strong> 123 Main St</p>
+                <p><strong>Estimated Arrival:</strong> 15 mins</p>
+                <p><strong>Pickup Status:</strong> On the way</p>
+            </div>
+        </section>
+
+        <!-- ================= BUYER SECTIONS ================= -->
+        <!-- Buyer Dashboard -->
+        <section id="section-buyer-dashboard" class="hidden space-y-6">
+            <h2 class="text-3xl font-bold">Buyer Dashboard</h2>
+
+            <div class="bg-white p-6 rounded shadow flex gap-4">
+                <input type="text" placeholder="Search scraps..." class="border p-2 rounded flex-grow">
+                <button class="bg-purple-600 text-white px-4 py-2 rounded">Search</button>
+            </div>
+
+            <div class="bg-white p-6 rounded shadow">
+                <h3 class="text-xl font-bold mb-4">Categories</h3>
+                <div class="flex gap-4 flex-wrap">
+                    <span class="px-3 py-1 bg-gray-200 rounded">Metal</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Plastic</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Paper</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Glass</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Rubber</span>
+                    <span class="px-3 py-1 bg-gray-200 rounded">Electronics</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded shadow">
+                <h3 class="text-xl font-bold mb-4">Latest Listings</h3>
+                <ul class="list-disc ml-5">
+                    <li>Copper Wire</li>
+                    <li>Plastic Bottles</li>
+                    <li>Steel</li>
+                    <li>Cardboard</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Browse Listings (Buyer) -->
+        <section id="section-buyer-browse" class="hidden space-y-6">
+            <h2 class="text-2xl font-bold">Browse Listings</h2>
+            <div class="bg-white p-4 rounded shadow flex gap-4 items-end flex-wrap">
+                <div><label class="block text-sm">Category</label><input type="text" class="border p-1"></div>
+                <div><label class="block text-sm">Price</label><input type="text" class="border p-1"></div>
+                <div><label class="block text-sm">Distance</label><input type="text" class="border p-1"></div>
+                <div><label class="block text-sm">Unit</label><input type="text" class="border p-1"></div>
+                <button class="bg-purple-600 text-white px-4 py-1 rounded">Filter</button>
+            </div>
+
+            <!-- Listing Card -->
+            <div class="bg-white p-4 rounded shadow flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-24 h-24 bg-gray-300 flex items-center justify-center">Image</div>
+                    <div>
+                        <h4 class="font-bold text-lg">Copper Wire</h4>
+                        <p>25 kg</p>
+                        <p>₱50/kg</p>
+                    </div>
+                </div>
+                <div class="space-x-2">
+                    <button id="btn-buy-now" class="bg-green-600 text-white px-4 py-2 rounded">Buy Now</button>
+                    <button class="bg-gray-200 px-4 py-2 rounded">View Details</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout -->
+        <section id="section-buyer-checkout" class="hidden max-w-lg mx-auto bg-white p-6 rounded shadow space-y-4">
+            <h2 class="text-2xl font-bold mb-4">Checkout</h2>
+            <div class="flex justify-between border-b pb-2"><span>Quantity</span> <span>25 kg</span></div>
+            <div class="flex justify-between border-b pb-2"><span>Total Price</span> <span>₱1250</span></div>
+            <div class="flex justify-between border-b pb-2"><span>Delivery Fee</span> <span>₱100</span></div>
+            <div class="flex justify-between border-b pb-2"><span>Platform Fee</span> <span>₱25</span></div>
+            <div class="flex justify-between font-bold text-lg"><span>Total Payment</span> <span>₱1375</span></div>
+            <button class="w-full bg-purple-600 text-white py-3 rounded mt-4 font-bold">Confirm Order</button>
+        </section>
+
+        <!-- Buyer Showcase -->
+        <section id="section-buyer-showcase" class="hidden bg-white p-6 rounded shadow text-center">
+            <h2 class="text-2xl font-bold mb-6">Buyer Showcase</h2>
+            <div class="max-w-sm mx-auto border p-6 rounded">
+                <div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-4 flex items-center justify-center">Logo</div>
+                <h3 class="font-bold text-xl mb-2">ABC Junk Shop</h3>
+                <p><strong>Buying:</strong> Copper, Aluminum, Plastic</p>
+                <p><strong>Minimum:</strong> 50kg</p>
+                <button class="mt-4 bg-purple-600 text-white px-4 py-2 rounded">View Profile</button>
+            </div>
+        </section>
+
+        <!-- Orders (Buyer) -->
+        <section id="section-buyer-orders" class="hidden bg-white p-6 rounded shadow">
+             <h2 class="text-2xl font-bold mb-4">My Orders</h2>
+             <p>Order history will appear here.</p>
+        </section>
 
 
-      <script src = "script.js"></script>
+        <!-- ================= SHARED SECTIONS ================= -->
+        <!-- Messages -->
+        <section id="section-messages" class="hidden max-w-2xl mx-auto bg-white p-6 rounded shadow h-[500px] flex flex-col">
+            <h2 class="text-2xl font-bold mb-4 border-b pb-2">Messages</h2>
+            <div class="flex-grow overflow-y-auto space-y-4 p-4 bg-gray-50 mb-4 rounded">
+                <div class="flex justify-start">
+                    <div class="bg-gray-200 p-3 rounded-lg max-w-[70%]">Hi, is the copper wire available?</div>
+                </div>
+                <div class="flex justify-end">
+                    <div class="bg-blue-100 p-3 rounded-lg max-w-[70%] text-right">Yes, it is! Let me send an image.</div>
+                </div>
+                <div class="flex justify-end">
+                    <div class="w-32 h-32 bg-gray-300 rounded mt-2 ml-auto flex items-center justify-center text-xs">Image Preview</div>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <input type="text" placeholder="Type a message..." class="border p-2 rounded flex-grow">
+                <button class="bg-green-600 text-white px-4 py-2 rounded">Send</button>
+            </div>
+        </section>
+
+        <!-- Profile -->
+        <section id="section-profile" class="hidden max-w-md mx-auto bg-white p-6 rounded shadow text-center">
+            <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 flex items-center justify-center">Pic</div>
+            <h2 class="text-2xl font-bold">John Doe</h2>
+            <p class="text-gray-600">john@example.com</p>
+            <p class="text-gray-600">+63 912 345 6789</p>
+            <p class="text-gray-600 mb-6">123 Street, City</p>
+
+            <button class="bg-gray-800 text-white px-6 py-2 rounded mb-6">Edit Profile</button>
+
+            <div class="text-left border-t pt-4">
+                <h3 class="font-bold mb-2">Transaction History</h3>
+                <ul class="text-sm space-y-1">
+                    <li>- Sold 10kg Copper</li>
+                    <li>- Bought 50kg Plastic</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p>&copy; 2024 UpTurn. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
-
 </html>
