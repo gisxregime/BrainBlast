@@ -3,59 +3,846 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Game by dian</title>
-    <link rel = "stylesheet" href = "style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>UpTurn - Scrap Marketplace</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class = "container">
-        <div class = "screen active" id = "start-screen">
-            <h1> Quiz Game</h1>
-            <p>Test your knowledge with these networking questions</p>
-            <button id="start-btn" class = "start-button">
-                  <i class="fa-solid fa-circle-play fa-5x"></i></i>
+<body class="text-gray-800">
+
+    <!-- Navigations -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="text-2xl font-bold text-emerald-600 cursor-pointer" onclick="navigateTo('landing-page')">UpTurn</div>
+
+            <!-- Visitor Nav -->
+            <nav id="nav-visitor" class="hidden md:flex space-x-6">
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('landing-page')">Home</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="scrollToSection('categories')">Categories</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="scrollToSection('featured-buyers')">Featured Buyers</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="scrollToSection('about')">About</a>
+                <button onclick="navigateTo('login-page')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-md font-medium transition duration-300">Login</button>
+            </nav>
+
+            <!-- Seller Nav -->
+            <nav id="nav-seller" class="hidden md:flex space-x-6 items-center">
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('seller-dashboard')">Dashboard</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('seller-create-listing')">Create Listing</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('seller-my-listings')">My Listings</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('seller-orders')">Orders</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('seller-messages')">Messages</a>
+                <div class="relative group cursor-pointer">
+                    <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full border-2 border-emerald-500" onclick="navigateTo('seller-profile')">
+                </div>
+            </nav>
+
+            <!-- Buyer Nav -->
+            <nav id="nav-buyer" class="hidden md:flex space-x-6 items-center">
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('buyer-dashboard')">Dashboard</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('buyer-browse')">Browse</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('buyer-showcase')">Buyer Showcase</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('buyer-orders')">Orders</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-emerald-600 font-medium" onclick="navigateTo('buyer-messages')">Messages</a>
+                <div class="relative group cursor-pointer">
+                    <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full border-2 border-emerald-500" onclick="navigateTo('buyer-profile')">
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Button (simplified for now) -->
+            <button class="md:hidden text-gray-600 focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
             </button>
-
         </div>
-    
+    </header>
 
-    <div class = "screen" id = "quiz-screen">
-        <div class = "quiz-header">
-            <h2 id = "question-text">Question dinhi</h2>
-            <div class = "quiz-info">
-                <p>
-                    Question <span id = "current-question">1</span> of <span id = "total-questions">50</span>
-                </p>
-                <p>
-                    Score : <span id = "score">0</span>
-                </p>
+    <!-- Main Content Area where views will be injected -->
+    <main id="app-container" class="min-h-screen">
+
+        <!-- Visitor Views -->
+        <!-- Landing Page -->
+        <section id="landing-page" class="view-section">
+            <!-- Hero Banner -->
+            <div class="bg-emerald-600 text-white py-20">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Turn Your Scrap into Cash</h1>
+                    <p class="text-xl mb-8">The premier marketplace connecting scrap sellers with featured buyers.</p>
+                    <div class="max-w-2xl mx-auto flex">
+                        <input type="text" placeholder="Search scrap materials..." class="w-full px-4 py-3 rounded-l-lg text-gray-800 focus:outline-none">
+                        <button class="bg-amber-500 hover:bg-amber-600 px-6 py-3 rounded-r-lg font-bold transition duration-300">Search</button>
+                    </div>
+                </div>
             </div>
+
+            <!-- Categories -->
+            <div id="categories" class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">Scrap Categories</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                        <div class="bg-gray-100 p-6 rounded-lg text-center cursor-pointer hover:shadow-lg transition">
+                            <i class="fa-solid fa-cube text-4xl text-emerald-500 mb-3"></i>
+                            <h3 class="font-semibold">Metal</h3>
+                        </div>
+                        <div class="bg-gray-100 p-6 rounded-lg text-center cursor-pointer hover:shadow-lg transition">
+                            <i class="fa-solid fa-bottle-water text-4xl text-emerald-500 mb-3"></i>
+                            <h3 class="font-semibold">Plastic</h3>
+                        </div>
+                        <div class="bg-gray-100 p-6 rounded-lg text-center cursor-pointer hover:shadow-lg transition">
+                            <i class="fa-regular fa-newspaper text-4xl text-emerald-500 mb-3"></i>
+                            <h3 class="font-semibold">Paper</h3>
+                        </div>
+                        <div class="bg-gray-100 p-6 rounded-lg text-center cursor-pointer hover:shadow-lg transition">
+                            <i class="fa-solid fa-wine-glass text-4xl text-emerald-500 mb-3"></i>
+                            <h3 class="font-semibold">Glass</h3>
+                        </div>
+                        <div class="bg-gray-100 p-6 rounded-lg text-center cursor-pointer hover:shadow-lg transition">
+                            <i class="fa-solid fa-car-side text-4xl text-emerald-500 mb-3"></i>
+                            <h3 class="font-semibold">Rubber</h3>
+                        </div>
+                        <div class="bg-gray-100 p-6 rounded-lg text-center cursor-pointer hover:shadow-lg transition">
+                            <i class="fa-solid fa-computer text-4xl text-emerald-500 mb-3"></i>
+                            <h3 class="font-semibold">Electronics</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Buyers -->
+            <div id="featured-buyers" class="py-16 bg-gray-50">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">Featured Buyers</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-6 rounded-lg shadow text-center">
+                            <div class="w-20 h-20 bg-gray-300 rounded-full mx-auto mb-4 flex items-center justify-center text-gray-500"><i class="fa-solid fa-store fa-2x"></i></div>
+                            <h3 class="font-bold text-xl mb-2">Eco Scrap Traders</h3>
+                            <p class="text-gray-600 mb-4">Top buyer for Metal & Electronics in Metro Manila.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow text-center">
+                            <div class="w-20 h-20 bg-gray-300 rounded-full mx-auto mb-4 flex items-center justify-center text-gray-500"><i class="fa-solid fa-store fa-2x"></i></div>
+                            <h3 class="font-bold text-xl mb-2">Green Recycle Inc.</h3>
+                            <p class="text-gray-600 mb-4">Looking for bulk Plastic and Paper materials.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow text-center">
+                            <div class="w-20 h-20 bg-gray-300 rounded-full mx-auto mb-4 flex items-center justify-center text-gray-500"><i class="fa-solid fa-store fa-2x"></i></div>
+                            <h3 class="font-bold text-xl mb-2">Glass Masters</h3>
+                            <p class="text-gray-600 mb-4">Specializing in Glass recycling, great rates!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest Listings -->
+            <div class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">Latest Listings</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                            <div class="h-40 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-2x"></i></div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg">Copper Wire</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                            <div class="h-40 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-2x"></i></div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg">Plastic Bottles</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                            <div class="h-40 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-2x"></i></div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg">Steel</h3>
+                            </div>
+                        </div>
+                        <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                            <div class="h-40 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-2x"></i></div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg">Cardboard</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How UpTurn Works -->
+            <div id="about" class="py-16 bg-emerald-50">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">How UpTurn Works</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div>
+                            <div class="w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">1</div>
+                            <h3 class="text-xl font-bold mb-2">Create a Listing</h3>
+                            <p class="text-gray-600">Sellers list their scrap materials with details and photos.</p>
+                        </div>
+                        <div>
+                            <div class="w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">2</div>
+                            <h3 class="text-xl font-bold mb-2">Buyers Connect</h3>
+                            <p class="text-gray-600">Buyers find what they need and arrange a purchase.</p>
+                        </div>
+                        <div>
+                            <div class="w-16 h-16 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">3</div>
+                            <h3 class="text-xl font-bold mb-2">Pickup & Pay</h3>
+                            <p class="text-gray-600">Secure transaction and hassle-free pickup arranged.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Environmental Impact -->
+            <div class="py-16 bg-gray-800 text-white text-center">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-6">Our Environmental Impact</h2>
+                    <p class="text-xl max-w-2xl mx-auto">By connecting scrap sellers and buyers, we've helped recycle thousands of tons of materials, reducing waste and contributing to a greener planet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login / Register Page -->
+        <section id="login-page" class="view-section hidden flex items-center justify-center py-20">
+            <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+                <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Login to UpTurn</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 font-medium mb-2" for="email">Email</label>
+                        <input type="email" id="email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:border-emerald-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2" for="password">Password</label>
+                        <input type="password" id="password" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:border-emerald-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-4 rounded transition duration-300">Login</button>
+                </form>
+                <div class="mt-6 text-center text-gray-600">
+                    <p>Don't have an account? <a href="#" class="text-emerald-500 hover:underline">Register</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Choose Role Page -->
+        <section id="choose-role-page" class="view-section hidden flex items-center justify-center py-20">
+            <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-2xl text-center">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">Choose Your Role</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="border-2 border-gray-200 p-8 rounded-lg cursor-pointer hover:border-emerald-500 hover:shadow-md transition" onclick="setRole('seller')">
+                        <i class="fa-solid fa-box-open text-6xl text-emerald-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Seller</h3>
+                        <p class="text-gray-600">I want to sell my scrap materials.</p>
+                    </div>
+                    <div class="border-2 border-gray-200 p-8 rounded-lg cursor-pointer hover:border-emerald-500 hover:shadow-md transition" onclick="setRole('buyer')">
+                        <i class="fa-solid fa-truck text-6xl text-emerald-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Buyer</h3>
+                        <p class="text-gray-600">I want to buy scrap materials.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seller Views -->
+        <!-- Seller Dashboard -->
+        <section id="seller-dashboard" class="view-section hidden py-10">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800">Seller Dashboard</h2>
+                    <button onclick="navigateTo('seller-create-listing')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-md font-medium transition duration-300"><i class="fa-solid fa-plus mr-2"></i>Create Listing</button>
+                </div>
+
+                <!-- Statistics -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                        <div class="text-gray-500 mb-1">Total Listings</div>
+                        <div class="text-3xl font-bold text-gray-800">12</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                        <div class="text-gray-500 mb-1">Pending Orders</div>
+                        <div class="text-3xl font-bold text-amber-500">3</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                        <div class="text-gray-500 mb-1">Completed Sales</div>
+                        <div class="text-3xl font-bold text-emerald-500">28</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                        <div class="text-gray-500 mb-1">Estimated Earnings</div>
+                        <div class="text-3xl font-bold text-gray-800">₱4,500</div>
+                    </div>
+                </div>
+
+                <!-- Recent Listings -->
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Recent Listings</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                        <div class="h-40 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-2x"></i></div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg">Copper Wire</h3>
+                            <p class="text-gray-600">₱50/kg • 25 kg</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                        <div class="h-40 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-2x"></i></div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg">Plastic Bottles</h3>
+                            <p class="text-gray-600">₱15/kg • 100 kg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Listing -->
+        <section id="seller-create-listing" class="view-section hidden py-10">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">Create New Listing</h2>
+                <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+                    <form onsubmit="event.preventDefault(); navigateTo('seller-my-listings');">
+                        <div class="mb-6 border-2 border-dashed border-gray-300 rounded-lg p-10 text-center">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl text-gray-400 mb-3"></i>
+                            <p class="text-gray-500">Click or drag image to upload</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Item Name</label>
+                                <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:border-emerald-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Category</label>
+                                <select class="w-full px-4 py-2 border rounded-md focus:outline-none focus:border-emerald-500">
+                                    <option>Metal</option>
+                                    <option>Plastic</option>
+                                    <option>Paper</option>
+                                    <option>Glass</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Quantity</label>
+                                <input type="number" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:border-emerald-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Unit</label>
+                                <select class="w-full px-4 py-2 border rounded-md focus:outline-none focus:border-emerald-500">
+                                    <option>kg</option>
+                                    <option>lbs</option>
+                                    <option>pcs</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Price per Unit (₱)</label>
+                                <input type="number" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:border-emerald-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Location</label>
+                                <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:border-emerald-500" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2">Description</label>
+                            <textarea rows="4" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:border-emerald-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-8 rounded transition duration-300">Publish Listing</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Listings -->
+        <section id="seller-my-listings" class="view-section hidden py-10">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">My Listings</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Listing Card -->
+                    <div class="bg-white border rounded-lg overflow-hidden shadow-sm relative">
+                        <div class="absolute top-2 right-2 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded">Available</div>
+                        <div class="h-48 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-3x"></i></div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-xl mb-1">Copper Wire</h3>
+                            <p class="text-gray-600 mb-1">25 kg • ₱50/kg</p>
+                            <div class="flex justify-between mt-4">
+                                <button class="text-emerald-600 hover:text-emerald-700 font-medium"><i class="fa-solid fa-pen-to-square mr-1"></i> Edit</button>
+                                <button class="text-red-500 hover:text-red-600 font-medium"><i class="fa-solid fa-trash mr-1"></i> Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders -->
+        <section id="seller-orders" class="view-section hidden py-10">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">Orders</h2>
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 font-medium text-gray-500">Buyer</th>
+                                <th class="px-6 py-4 font-medium text-gray-500">Item</th>
+                                <th class="px-6 py-4 font-medium text-gray-500">Quantity</th>
+                                <th class="px-6 py-4 font-medium text-gray-500">Status</th>
+                                <th class="px-6 py-4 font-medium text-gray-500">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-800">Eco Scrap Traders</td>
+                                <td class="px-6 py-4">Copper Wire</td>
+                                <td class="px-6 py-4">25 kg</td>
+                                <td class="px-6 py-4"><span class="bg-amber-100 text-amber-800 text-xs font-medium px-2.5 py-0.5 rounded">Pending Pickup</span></td>
+                                <td class="px-6 py-4">
+                                    <button onclick="navigateTo('seller-pickup')" class="text-emerald-600 hover:underline mr-3">Track</button>
+                                    <button class="text-blue-600 hover:underline">Chat</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Track Pickup (Seller view) -->
+        <section id="seller-pickup" class="view-section hidden py-10">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">Track Pickup</h2>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                    <div class="h-64 bg-gray-200 mb-6 flex items-center justify-center text-gray-500 rounded relative">
+                        <i class="fa-solid fa-map-location-dot fa-4x"></i>
+                        <span class="absolute bottom-4 left-4 bg-white px-3 py-1 rounded shadow text-sm font-bold text-gray-800">Map View (Static)</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Buyer's Location</h3>
+                            <p class="text-gray-600 mb-4">123 Green Ave, Metro Manila</p>
+                            <h3 class="text-xl font-bold mb-2">Estimated Arrival</h3>
+                            <p class="text-gray-600 text-2xl font-medium text-emerald-600">30 Mins</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Pickup Status</h3>
+                            <div class="flex items-center text-amber-500 font-bold mb-2"><i class="fa-solid fa-truck-fast mr-2"></i> On the way</div>
+                            <button class="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-4 rounded transition duration-300">Contact Buyer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages -->
+        <section id="seller-messages" class="view-section hidden py-10">
+            <div class="container mx-auto px-4 max-w-4xl h-[600px] flex border border-gray-200 rounded-lg bg-white overflow-hidden shadow-sm">
+                <!-- Contact List -->
+                <div class="w-1/3 border-r border-gray-200 bg-gray-50 overflow-y-auto">
+                    <div class="p-4 border-b border-gray-200 font-bold text-gray-700 bg-white">Chats</div>
+                    <div class="p-4 border-b border-gray-100 cursor-pointer bg-white">
+                        <div class="font-bold text-gray-800">Eco Scrap Traders</div>
+                        <div class="text-sm text-gray-500 truncate">I'll be there in 30 mins.</div>
+                    </div>
+                </div>
+                <!-- Chat Window -->
+                <div class="w-2/3 flex flex-col">
+                    <div class="p-4 border-b border-gray-200 font-bold text-gray-800 flex justify-between items-center">
+                        <span>Eco Scrap Traders</span>
+                        <i class="fa-solid fa-circle-info text-gray-400"></i>
+                    </div>
+                    <div class="flex-1 p-4 overflow-y-auto bg-gray-50">
+                        <div class="mb-4">
+                            <div class="bg-gray-200 text-gray-800 rounded-lg p-3 inline-block max-w-xs">
+                                Hi, I'm interested in the copper wire.
+                            </div>
+                        </div>
+                        <div class="mb-4 text-right">
+                            <div class="bg-emerald-500 text-white rounded-lg p-3 inline-block max-w-xs text-left">
+                                Great! The order is confirmed. See you later.
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="bg-gray-200 text-gray-800 rounded-lg p-3 inline-block max-w-xs">
+                                I'll be there in 30 mins.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 border-t border-gray-200 bg-white flex">
+                        <input type="text" placeholder="Type a message..." class="flex-1 px-4 py-2 border rounded-l-md focus:outline-none focus:border-emerald-500">
+                        <button class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-r-md"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile -->
+        <section id="seller-profile" class="view-section hidden py-10">
+            <div class="container mx-auto px-4 max-w-2xl">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">My Profile</h2>
+                <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-8 border-b pb-8">
+                        <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 mr-6"><i class="fa-solid fa-user fa-3x"></i></div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">John Doe</h3>
+                            <p class="text-gray-500">Scrap Seller</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        <div>
+                            <label class="block text-gray-500 text-sm font-medium">Email</label>
+                            <div class="text-gray-800 font-medium">john.doe@example.com</div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-500 text-sm font-medium">Phone</label>
+                            <div class="text-gray-800 font-medium">+63 912 345 6789</div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-500 text-sm font-medium">Address</label>
+                            <div class="text-gray-800 font-medium">Quezon City, Metro Manila</div>
+                        </div>
+                    </div>
+
+                    <button class="bg-white border-2 border-emerald-500 text-emerald-500 hover:bg-emerald-50 font-bold py-2 px-6 rounded transition duration-300">Edit Profile</button>
+                    <button onclick="logout()" class="ml-4 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded transition duration-300">Logout</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buyer Views -->
+        <!-- Buyer Dashboard -->
+        <section id="buyer-dashboard" class="view-section hidden py-10">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">Buyer Dashboard</h2>
+
+                <!-- Search -->
+                <div class="max-w-2xl mx-auto mb-12 flex">
+                    <input type="text" placeholder="Search scraps..." class="w-full px-4 py-3 border border-gray-300 rounded-l-lg text-gray-800 focus:outline-none focus:border-emerald-500">
+                    <button onclick="navigateTo('buyer-browse')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-r-lg font-bold transition duration-300"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <!-- Categories -->
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Categories</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center cursor-pointer hover:border-emerald-500 transition">
+                        <i class="fa-solid fa-cube text-2xl text-emerald-500 mb-2"></i>
+                        <h4 class="font-medium">Metal</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center cursor-pointer hover:border-emerald-500 transition">
+                        <i class="fa-solid fa-bottle-water text-2xl text-emerald-500 mb-2"></i>
+                        <h4 class="font-medium">Plastic</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center cursor-pointer hover:border-emerald-500 transition">
+                        <i class="fa-regular fa-newspaper text-2xl text-emerald-500 mb-2"></i>
+                        <h4 class="font-medium">Paper</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center cursor-pointer hover:border-emerald-500 transition">
+                        <i class="fa-solid fa-wine-glass text-2xl text-emerald-500 mb-2"></i>
+                        <h4 class="font-medium">Glass</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center cursor-pointer hover:border-emerald-500 transition">
+                        <i class="fa-solid fa-car-side text-2xl text-emerald-500 mb-2"></i>
+                        <h4 class="font-medium">Rubber</h4>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center cursor-pointer hover:border-emerald-500 transition">
+                        <i class="fa-solid fa-computer text-2xl text-emerald-500 mb-2"></i>
+                        <h4 class="font-medium">Electronics</h4>
+                    </div>
+                </div>
+
+                <!-- Latest Listings -->
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Latest Listings</h3>
+                    <button onclick="navigateTo('buyer-browse')" class="text-emerald-500 hover:underline">View All</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                        <div class="h-40 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-2x"></i></div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg">Copper Wire</h3>
+                            <p class="text-gray-600 mb-3">25 kg • ₱50/kg</p>
+                            <button onclick="navigateTo('buyer-checkout')" class="w-full bg-emerald-50 text-emerald-600 border border-emerald-500 hover:bg-emerald-500 hover:text-white font-medium py-2 px-4 rounded transition duration-300">Buy Now</button>
+                        </div>
+                    </div>
+                    <div class="bg-white border rounded-lg overflow-hidden shadow-sm">
+                        <div class="h-40 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-2x"></i></div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg">Plastic Bottles</h3>
+                            <p class="text-gray-600 mb-3">100 kg • ₱15/kg</p>
+                            <button onclick="navigateTo('buyer-checkout')" class="w-full bg-emerald-50 text-emerald-600 border border-emerald-500 hover:bg-emerald-500 hover:text-white font-medium py-2 px-4 rounded transition duration-300">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Browse Listings -->
+        <section id="buyer-browse" class="view-section hidden py-10">
+            <div class="container mx-auto px-4 flex flex-col md:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <div class="w-full md:w-1/4">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 sticky top-20">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Filter</h3>
+
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-medium mb-2">Category</label>
+                            <select class="w-full px-3 py-2 border rounded focus:outline-none focus:border-emerald-500">
+                                <option>All Categories</option>
+                                <option>Metal</option>
+                                <option>Plastic</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-medium mb-2">Price Range</label>
+                            <div class="flex items-center space-x-2">
+                                <input type="number" placeholder="Min" class="w-1/2 px-3 py-2 border rounded focus:outline-none focus:border-emerald-500">
+                                <span>-</span>
+                                <input type="number" placeholder="Max" class="w-1/2 px-3 py-2 border rounded focus:outline-none focus:border-emerald-500">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-gray-700 font-medium mb-2">Distance</label>
+                            <select class="w-full px-3 py-2 border rounded focus:outline-none focus:border-emerald-500">
+                                <option>Any Distance</option>
+                                <option>Within 5km</option>
+                                <option>Within 10km</option>
+                                <option>Within 20km</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2">Unit</label>
+                            <select class="w-full px-3 py-2 border rounded focus:outline-none focus:border-emerald-500">
+                                <option>All</option>
+                                <option>kg</option>
+                                <option>lbs</option>
+                            </select>
+                        </div>
+
+                        <button class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-4 rounded transition duration-300">Apply Filters</button>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="w-full md:w-3/4">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Browse Scrap Materials</h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card -->
+                        <div class="bg-white border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition">
+                            <div class="h-48 bg-gray-200 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image fa-3x"></i></div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-xl mb-1">Copper Wire</h3>
+                                <p class="text-gray-500 text-sm mb-2"><i class="fa-solid fa-location-dot mr-1"></i> Quezon City (5km)</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="font-bold text-emerald-600">₱50/kg</span>
+                                    <span class="text-gray-600 bg-gray-100 px-2 py-1 rounded text-sm">25 kg</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="navigateTo('buyer-checkout')" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-2 px-2 rounded transition text-sm">Buy Now</button>
+                                    <button class="flex-1 bg-white border border-emerald-500 text-emerald-500 hover:bg-emerald-50 font-medium py-2 px-2 rounded transition text-sm">Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout -->
+        <section id="buyer-checkout" class="view-section hidden py-10">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">Checkout</h2>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 mb-6">
+                    <h3 class="text-xl font-bold mb-4 border-b pb-2">Order Summary</h3>
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-gray-200 rounded mr-4 flex items-center justify-center text-gray-500"><i class="fa-solid fa-image"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Copper Wire</h4>
+                                <p class="text-gray-500">Seller: John Doe</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold">₱50/kg</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6 flex items-center justify-between border-t pt-4 border-b pb-4">
+                        <label class="font-medium text-gray-700">Quantity (Available: 25 kg)</label>
+                        <input type="number" value="25" class="w-24 px-3 py-2 border rounded text-right focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <div class="space-y-2 mb-6">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Total Price</span>
+                            <span>₱1,250.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Delivery Fee</span>
+                            <span>₱150.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Platform Fee</span>
+                            <span>₱50.00</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg border-t pt-2 mt-2 text-gray-800">
+                            <span>Total Payment</span>
+                            <span class="text-emerald-600">₱1,450.00</span>
+                        </div>
+                    </div>
+
+                    <button onclick="navigateTo('buyer-orders')" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded transition duration-300">Confirm Order</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buyer Showcase -->
+        <section id="buyer-showcase" class="view-section hidden py-10">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Buyer Showcase</h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">Discover top-rated junk shops and recycling centers looking for materials.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Showcase Card -->
+                    <div class="bg-white border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition">
+                        <div class="h-32 bg-emerald-100 flex items-center justify-center relative">
+                            <div class="absolute -bottom-10 w-20 h-20 bg-white rounded-full border-4 border-white shadow flex items-center justify-center text-emerald-500"><i class="fa-solid fa-store fa-2x"></i></div>
+                        </div>
+                        <div class="p-6 pt-12 text-center">
+                            <h3 class="font-bold text-xl mb-2">Eco Scrap Traders</h3>
+                            <div class="flex justify-center text-amber-400 mb-4 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <div class="mb-4 text-left">
+                                <p class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Buying:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs font-medium">Copper</span>
+                                    <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs font-medium">Aluminum</span>
+                                    <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs font-medium">Plastic</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center border-t pt-4 mt-4 text-sm">
+                                <div>
+                                    <span class="text-gray-500 block">Minimum</span>
+                                    <span class="font-bold text-gray-800">50kg</span>
+                                </div>
+                                <button class="text-emerald-500 hover:text-emerald-600 font-medium">View Profile <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders (Buyer View) & Track Pickup reuse structure from Seller for simplicity in this mockup, just navigating appropriately -->
+        <section id="buyer-orders" class="view-section hidden py-10">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">My Purchases</h2>
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 font-medium text-gray-500">Seller</th>
+                                <th class="px-6 py-4 font-medium text-gray-500">Item</th>
+                                <th class="px-6 py-4 font-medium text-gray-500">Quantity</th>
+                                <th class="px-6 py-4 font-medium text-gray-500">Status</th>
+                                <th class="px-6 py-4 font-medium text-gray-500">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-800">John Doe</td>
+                                <td class="px-6 py-4">Copper Wire</td>
+                                <td class="px-6 py-4">25 kg</td>
+                                <td class="px-6 py-4"><span class="bg-emerald-100 text-emerald-800 text-xs font-medium px-2.5 py-0.5 rounded">Order Confirmed</span></td>
+                                <td class="px-6 py-4">
+                                    <button class="text-blue-600 hover:underline">Chat</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages (Buyer) -->
+        <section id="buyer-messages" class="view-section hidden py-10">
+            <div class="container mx-auto px-4 max-w-4xl h-[600px] flex border border-gray-200 rounded-lg bg-white overflow-hidden shadow-sm">
+                <!-- Reusing UI structure from seller messages for mockup -->
+                <div class="w-1/3 border-r border-gray-200 bg-gray-50 overflow-y-auto">
+                    <div class="p-4 border-b border-gray-200 font-bold text-gray-700 bg-white">Chats</div>
+                    <div class="p-4 border-b border-gray-100 cursor-pointer bg-white">
+                        <div class="font-bold text-gray-800">John Doe</div>
+                        <div class="text-sm text-gray-500 truncate">Great! The order is confirmed.</div>
+                    </div>
+                </div>
+                <div class="w-2/3 flex flex-col">
+                    <div class="p-4 border-b border-gray-200 font-bold text-gray-800 flex justify-between items-center">
+                        <span>John Doe</span>
+                    </div>
+                    <div class="flex-1 p-4 overflow-y-auto bg-gray-50">
+                        <div class="mb-4 text-right">
+                            <div class="bg-emerald-500 text-white rounded-lg p-3 inline-block max-w-xs text-left">
+                                Hi, I'm interested in the copper wire.
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="bg-gray-200 text-gray-800 rounded-lg p-3 inline-block max-w-xs">
+                                Great! The order is confirmed. See you later.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 border-t border-gray-200 bg-white flex">
+                        <input type="text" placeholder="Type a message..." class="flex-1 px-4 py-2 border rounded-l-md focus:outline-none focus:border-emerald-500">
+                        <button class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-r-md"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile (Buyer) -->
+        <section id="buyer-profile" class="view-section hidden py-10">
+            <div class="container mx-auto px-4 max-w-2xl">
+                <h2 class="text-3xl font-bold mb-8 text-gray-800">My Profile</h2>
+                <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-8 border-b pb-8">
+                        <div class="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 mr-6"><i class="fa-solid fa-store fa-3x"></i></div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">Eco Scrap Traders</h3>
+                            <p class="text-gray-500">Verified Buyer</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 mb-8">
+                        <div>
+                            <label class="block text-gray-500 text-sm font-medium">Email</label>
+                            <div class="text-gray-800 font-medium">contact@ecoscrap.com</div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-500 text-sm font-medium">Phone</label>
+                            <div class="text-gray-800 font-medium">+63 987 654 3210</div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-500 text-sm font-medium">Address</label>
+                            <div class="text-gray-800 font-medium">Makati City, Metro Manila</div>
+                        </div>
+                    </div>
+                    <button class="bg-white border-2 border-emerald-500 text-emerald-500 hover:bg-emerald-50 font-bold py-2 px-6 rounded transition duration-300">Edit Profile</button>
+                    <button onclick="logout()" class="ml-4 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded transition duration-300">Logout</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 UpTurn. All rights reserved.</p>
         </div>
-        <div id = "answers-container" class = "answers-container">
-            <!--button here for js -->
-        </div>
+    </footer>
 
-        <div class = "progress-bar">
-            <div id = "progress" class = "progress"></div>
-        </div>
-    </div>
-
-    <div id = "result-screen" class = "screen">
-        <h1>Quiz Results</h1>
-        <div class = "result-info">
-            <p>You scored <span id = "final-score">0</span> out of <span id = "max-score">50</span></p>
-
-            <div id = "result-message">Good job!</div>
-        </div>
-        <button id = "restart-btn">Restart Quiz</button>
-    </div>
-   </div>
-
-
-      <script src = "script.js"></script>
+    <script src="script.js"></script>
 </body>
-
 </html>
